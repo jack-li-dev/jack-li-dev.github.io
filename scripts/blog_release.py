@@ -741,9 +741,17 @@ def _ensure_clean_main_and_fetch() -> tuple[str, str]:
 
 
 def _hugo_version_matches(output: str) -> bool:
-    """Return whether Hugo CLI output reports the exact pinned Extended version."""
+    """Allow the pinned Extended release with or without its official build SHA."""
     match = re.match(r"^hugo\s+(v\S+)(?:\s|$)", output.strip())
-    return bool(match and match.group(1) == EXPECTED_HUGO_VERSION)
+    if not match:
+        return False
+    version = match.group(1)
+    if version == EXPECTED_HUGO_VERSION:
+        return True
+    # Official Hugo release binaries include their 40-hex Git commit in the
+    # version string: v0.164.0-<commit>+extended. Reject all other versions.
+    pinned_base = EXPECTED_HUGO_VERSION.removesuffix("+extended")
+    return bool(re.fullmatch(re.escape(pinned_base) + r"-[0-9a-f]{40}\+extended", version))
 
 
 def _resolve_hugo() -> Path:

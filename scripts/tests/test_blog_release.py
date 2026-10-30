@@ -43,12 +43,27 @@ class BlogReleaseTests(unittest.TestCase):
             )
         )
 
+    def test_hugo_version_match_accepts_pinned_official_build_sha(self):
+        self.assertTrue(
+            _hugo_version_matches(
+                "hugo v0.164.0-ce2470e7012b5ab5fc4e10ebe4027e9f8d9e00dc+extended "
+                "linux/amd64 BuildDate=2026-07-06T16:39:30Z VendorInfo=gohugoio"
+            )
+        )
+
     def test_hugo_version_match_rejects_non_extended_or_wrong_version(self):
         """Pinned release validation must fail closed for non-matching Hugo builds."""
         self.assertFalse(_hugo_version_matches("hugo v0.164.0 linux/amd64 BuildDate=unknown"))
         self.assertFalse(
             _hugo_version_matches(
                 "hugo v0.165.0+extended linux/amd64 BuildDate=unknown"
+            )
+        )
+        self.assertFalse(_hugo_version_matches("hugo v0.164.0-test+extended linux/amd64"))
+        self.assertFalse(_hugo_version_matches("hugo v0.164.0-ce2470e7+extended linux/amd64"))
+        self.assertFalse(
+            _hugo_version_matches(
+                "hugo v0.164.0-ce2470e7012b5ab5fc4e10ebe4027e9f8d9e00dc linux/amd64"
             )
         )
 
