@@ -252,41 +252,15 @@ CONTACT: jack@jack-li.me
 - End by returning to the opening problem and compressing the article into one reusable engineering model or decision rule. References may appear before this closing section so the final reader impression is the resolved idea, not a bibliography or provenance footer.
 - External high-quality engineering blogs may be used as structural calibration references for scene-setting, pacing, transitions, and closure. Extract techniques; do not imitate an individual author's characteristic wording, jokes, personal history, or verbal tics.
 
-### Anti-slop and humanization
+### Editorial verification
 
-Do not stack every available humanizer as consecutive rewrite passes. Extra rewriting can erase technical qualifiers.
+Compare the release draft with canonical evidence and the pre-edit text. Revalidate material claims, preserve technical qualifiers, complete the required mastery refresh, independent review and human approval. Use editorial skills only when explicitly requested.
 
-English release copy:
-
-```text
-fortress-publish-router Pre-Publish Human Mastery Refresh
--> native English draft / factual-editorial gates
--> humanizer (one default review/edit pass; NO-OP allowed)
--> semantic diff against pre-edit copy and Canonical Knowledge
--> load-bearing claim revalidation
--> GPT-6 Final Red Team
--> Human final approval
-```
-
-- `fortress-publish-router` is the workflow owner for the English pre-publish mastery refresh, Humanizer one-pass rule, semantic comparison, and GPT-6 Final Red Team. This repository only enforces the site-local projection; do not create a second independent publication workflow here.
-- Humanizer is a reviewer/editor, not a truth source or second Primary Writer. One pass is the default ceiling; if it finds no concrete defect, `NO-OP` is valid.
-- `stop-slop`, `deslop-en`, `avoid-ai-writing`, `anti-ai-slop-writing`, and `slopbuster` are optional adversarial audits only when one named residual defect justifies them. Never automatically chain them after Humanizer.
 - GPT-6 must review rather than rewrite the whole article. Its PASS is article-quality evidence only; it cannot replace current Human mastery or explicit Human final publication approval.
 - On a fresh conversation/session, recover the current Canonical Wiki/Evidence, publication package/manifest, and Human mastery state from durable artifacts before resuming. Do not treat assistant memory as publication-readiness evidence.
 
-Simplified Chinese release copy:
-
-```text
-deslop-zh
--> qu-ai-wei (minimal technical-prose pass)
--> humanizer-zh (review-only second pass; report candidates, do not auto-rewrite)
--> semantic diff against Canonical Knowledge
-```
-
-- Chinese-specific rules outrank English-only punctuation, passive-voice, or vocabulary heuristics.
-- `humanizer-zh` is the independent second reviewer for reader-facing Chinese prose. Keep its optional author-voice mode disabled unless the Human explicitly requests a named voice; never blend voice profiles into the default site voice. Repository rules, current site samples, technical terminology rules, and fact/scope constraints override generic Skill heuristics.
-- In its default review-only role, `humanizer-zh` may flag translation-like syntax, mechanical contrast frames, empty conclusions, list inflation, punctuation/terminology inconsistency, article-level drift, and paragraph rhythm. Treat every flag as a Candidate: only apply a change when it improves the current article under repository rules without weakening causality, scope, evidence, technical precision, or the established site voice.
-- After Chinese humanization, perform a native-Chinese cold read without looking at the English copy. If the paragraph order only makes sense because the editor remembers the English source, rewrite the Chinese transitions before bilingual fact alignment.
+For simplified Chinese, preserve the site's established voice and terminology. Check semantics independently against Canonical Knowledge. Do not blend author voices without an explicit request.
+- For Chinese release copy, perform a native-Chinese cold read without looking at the English copy. If the paragraph order only makes sense because the editor remembers the English source, rewrite the Chinese transitions before bilingual fact alignment.
 - Preserve technical terms, evidence strength, causality, responsibility, numbers, and version scope.
 - Never invent personal anecdotes or "human" details to satisfy a style detector.
 
